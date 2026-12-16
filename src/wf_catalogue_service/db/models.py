@@ -54,6 +54,7 @@ class Record(Base):
     geometry: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     conforms_to: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
     title: Mapped[str] = mapped_column(Text, nullable=False)
+    summary: Mapped[str | None] = mapped_column(Text)
     description: Mapped[str] = mapped_column(Text, nullable=False)
     keywords: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, default=list)
     language: Mapped[str | None] = mapped_column(Text)

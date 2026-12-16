@@ -127,3 +127,32 @@ async def test_full_workflow_flow(client: AsyncClient, workflow_json: Any) -> No
 
     response = await client.get(f"/collections/{CATALOGUE_ID}/items/{workflow_json['id']}")
     assert response.status_code == status.HTTP_404_NOT_FOUND
+
+
+@pytest.mark.asyncio
+async def test_register_keeps_summary_in_detail_and_list(client: AsyncClient, workflow_json: Any) -> None:
+    """Test that a registered summary comes back from the item and the item list."""
+    summary = "Maps vegetation health from one Sentinel-2 image over your area."
+    workflow_json["properties"]["summary"] = summary
+
+    response = await client.post("/register", json=workflow_json, headers=AUTH_HEADER)
+    assert response.status_code == status.HTTP_201_CREATED
+    assert response.json()["properties"]["summary"] == summary
+
+    response = await client.get(f"/collections/{CATALOGUE_ID}/items/{workflow_json['id']}")
+    assert response.json()["properties"]["summary"] == summary
+
+    response = await client.get(f"/collections/{CATALOGUE_ID}/items")
+    assert response.json()["items"][0]["properties"]["summary"] == summary
+
+
+@pytest.mark.asyncio
+async def test_register_without_summary_returns_null_summary(client: AsyncClient, workflow_json: Any) -> None:
+    """Test that a record registered without a summary is accepted and has a null summary."""
+    workflow_json["properties"].pop("summary", None)
+
+    response = await client.post("/register", json=workflow_json, headers=AUTH_HEADER)
+    assert response.status_code == status.HTTP_201_CREATED
+
+    response = await client.get(f"/collections/{CATALOGUE_ID}/items/{workflow_json['id']}")
+    assert response.json()["properties"]["summary"] is None
