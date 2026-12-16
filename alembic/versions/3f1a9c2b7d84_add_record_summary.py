@@ -22,7 +22,11 @@ depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
-    """Add a nullable one-line summary to records. Records registered earlier keep a null summary."""
+    """Add a nullable one-line summary to records.
+
+    Records registered earlier keep a null summary.
+
+    """
     op.add_column("records", sa.Column("summary", sa.Text(), nullable=True))
 
 
