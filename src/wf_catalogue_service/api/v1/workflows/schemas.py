@@ -38,6 +38,7 @@ class RecordProperties(BaseModel):
 
     type: Literal["workflow", "notebook"]
     title: str
+    summary: str | None = Field(default=None, description="One-line summary for lists")
     description: str
     keywords: list[str] = Field(default_factory=list)
     language: str | None = None

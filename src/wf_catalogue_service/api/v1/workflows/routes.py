@@ -47,6 +47,7 @@ def _db_record_to_response(record: Record, contacts: list[Contact], links: list[
         properties=RecordProperties(
             type=record.type.value,
             title=record.title,
+            summary=record.summary,
             description=record.description,
             keywords=record.keywords,
             language=record.language,
@@ -95,6 +96,7 @@ def _db_record_to_summary(record: Record) -> RecordSummary:
         properties=RecordProperties(
             type=record.type.value,
             title=record.title,
+            summary=record.summary,
             description=record.description,
             keywords=record.keywords,
             language=record.language,
@@ -360,6 +362,7 @@ async def register_record(
         geometry=data.geometry,
         conforms_to=data.conforms_to,
         title=data.properties.title,
+        summary=data.properties.summary,
         description=data.properties.description,
         keywords=data.properties.keywords,
         language=data.properties.language,
